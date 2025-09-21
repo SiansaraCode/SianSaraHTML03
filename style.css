@@ -1,0 +1,118 @@
+/* Fondo espacial */
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(ellipse at bottom, #0d1b2a 0%, #000 100%);
+  overflow: hidden;
+  color: white;
+  font-family: "Courier New", monospace;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* Estrellas */
+.stars, .stars2, .stars3 {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-repeat: repeat;
+  background-size: contain;
+  top: 0;
+  left: 0;
+  z-index: -3;
+}
+
+.stars {
+  background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
+  animation: twinkle 200s linear infinite;
+}
+.stars2 {
+  background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
+  opacity: 0.5;
+  animation: twinkle 300s linear infinite;
+}
+.stars3 {
+  background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
+  opacity: 0.3;
+  animation: twinkle 400s linear infinite;
+}
+
+@keyframes twinkle {
+  from { transform: translateY(0); }
+  to { transform: translateY(-1000px); }
+}
+
+/* Luna */
+.moon {
+  position: absolute;
+  top: 15%;
+  left: 70%;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle at 30% 30%, #fff 60%, #ccc 90%);
+  border-radius: 50%;
+  box-shadow: 0 0 40px 15px rgba(255, 255, 200, 0.5);
+  z-index: -2;
+}
+
+/* Cometa */
+.comet {
+  position: absolute;
+  top: 30%;
+  left: -200px;
+  width: 150px;
+  height: 2px;
+  background: linear-gradient(90deg, white, transparent);
+  transform: rotate(20deg);
+  animation: moveComet 6s linear infinite;
+  z-index: -1;
+}
+
+@keyframes moveComet {
+  0% { left: -200px; top: 20%; opacity: 1; }
+  50% { left: 50%; top: 40%; opacity: 0.8; }
+  100% { left: 110%; top: 60%; opacity: 0; }
+}
+
+/* Texto romántico centrado */
+.text-box {
+  max-width: 80%;
+  white-space: pre-wrap;
+  font-size: 1.3rem;
+  line-height: 1.6;
+  text-shadow: 0 0 5px white;
+}
+
+/* Botón de música */
+#music-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: rgba(255,255,255,0.2);
+  border: 2px solid white;
+  color: white;
+  font-size: 1rem;
+  padding: 10px 15px;
+  border-radius: 50px;
+  cursor: pointer;
+  z-index: 10;
+  transition: 0.3s;
+}
+#music-btn:hover {
+  background: rgba(255,255,255,0.4);
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .moon {
+    width: 80px;
+    height: 80px;
+    left: 60%;
+  }
+  .text-box {
+    font-size: 1rem;
+  }
+}
